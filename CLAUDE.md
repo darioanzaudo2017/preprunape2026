@@ -29,6 +29,7 @@ src/
 │   ├── adultos/    # Registro de adultos responsables
 │   ├── auth/       # Formularios de Login, Register y control de acceso
 │   ├── evaluaciones/# Protocolo PRUNAPE y lógica del test
+│   ├── informes/   # Informe de situación dinámico (generador HTML, CSS, hook, novedades del menú)
 │   ├── hogar/      # Formulario social y condiciones del hogar
 │   ├── instituciones/# Red de instituciones PI y datos de las sedes
 │   ├── mapa/       # Visualización georreferenciada en el mapa
@@ -91,7 +92,8 @@ logo/               # Logos originales de Primeros Pasos (fuente, no se sirven)
 - **Anulación en `NinoDetail.tsx` / `NuevaPrueba.tsx`:** en el perfil, botón "Anular" (solo admin/coordinador, cuadro con motivo obligatorio) y aviso rojo con "Restaurar" si el niño está anulado; a un niño anulado se le ocultan "Editar" y "Agregar Prueba". En el historial, cada evaluación tiene "Anular" / "Restaurar"; las anuladas se ven con etiqueta y motivo y **no** cuentan en totales, observaciones ni PDF. No hay botón de eliminar. `NuevaPrueba` bloquea a un niño anulado. Se usa `(supabase as any)` porque las columnas nuevas no están en los tipos.
 - **`NuevoNino.tsx`:** Registro de NNyA con campos `origen_familia` (provincias AR + países LATAM, `<optgroup>`) e `otro_idioma` (checkboxes multi-selección, guardado como string separado por `, `). Modal de éxito post-registro con opciones "Ir al perfil" o "Volver al listado".
 - **`NuevaPrueba.tsx`:** Registro de evaluación con selección automática de formulario por edad, preguntas filtradas por intervalo. Opciones en Espacio de Cuidado: Jardín de Infantes, Centro de Desarrollo Infantil, Escuela Primaria, Hogar, Comedor Comunitario, Centro de Salud, Jardín Provincial, Jardines de Infantes Públicos, Municipal (gestión con ONG).
-- **`Informes.tsx`:** ruta `/informes` (ítem "Informe panorama" en el menú, **solo admin**; otros roles redirigen a `/`). Muestra en un `iframe` el informe estático `public/informes/panorama-pre-prunape.html` con botones para descargar el PDF (`public/informes/panorama-pre-prunape.pdf`) y abrir en pestaña nueva. Ver sección "Informe panorama".
+- **`Informes.tsx`:** ruta `/informes` (ítem "Informe panorama (12/11)" en el menú, **solo admin**; otros roles redirigen a `/`). Muestra en un `iframe` el informe estático `public/informes/panorama-pre-prunape.html` con botones para descargar el PDF (`public/informes/panorama-pre-prunape.pdf`) y abrir en pestaña nueva. Ver sección "Informe panorama". Versión con datos en vivo según el rol: `InformeSituacion.tsx` (sección "Informe de situación dinámico").
+- **`InformeSituacion.tsx`:** ruta `/informe-situacion` (ítem "Informe de situación", todos los roles). Ver sección "Informe de situación dinámico".
 - **`ConfigPage.tsx`:** 5 tabs: `usuarios` (gestión con RPC `get_users_with_email`), `localidades`, `formularios`, `organizaciones` (tabla con token copiable, municipio, toggle activo/inactivo), `links` (cards con URL + botón copiar + QR descargable para Portal Org y Consulta Familias). Solo visible para admin.
 - **`EncuestaPublica.tsx`:** Formulario público de hogar en `/encuesta/:token`, sin login. Valida token via Edge Function `encuesta-hogar`.
 - **`PendienteAprobacion.tsx`:** Pantalla para usuarios con `estado='pendiente'` o `rol=null`.
