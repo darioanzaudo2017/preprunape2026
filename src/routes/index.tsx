@@ -21,8 +21,11 @@ import PendienteAprobacion from '../pages/PendienteAprobacion'
 import EncuestaPublica from '../pages/EncuestaPublica'
 import DashboardExternoPage from '../pages/DashboardExterno'
 import ConsultaFamiliar from '../pages/ConsultaFamiliar'
+import InformesPage from '../pages/Informes'
+import InformeSituacionPage from '../pages/InformeSituacion'
 import InstallAppButton from '../components/shared/InstallAppButton'
-import { LayoutDashboard, Users, MapPin, LogOut, HeartPulse, ShieldCheck, Settings, Network, BarChart2, Menu, X } from 'lucide-react'
+import NovedadesButton from '../components/shared/NovedadesButton'
+import { LayoutDashboard, Users, MapPin, LogOut, HeartPulse, ShieldCheck, Settings, Network, BarChart2, FileText, Menu, X } from 'lucide-react'
 
 // ProtectedRoute Component
 function ProtectedRoute() {
@@ -91,6 +94,8 @@ function Layout() {
     { name: 'Niños (NNyA)', path: '/ninos', icon: Users, visible: true },
     { name: 'Indicadores', path: '/indicadores', icon: BarChart2, visible: true },
     { name: 'Instituciones Red PI', path: '/instituciones', icon: Network, visible: true },
+    { name: 'Informe de situación', path: '/informe-situacion', icon: FileText, visible: true },
+    { name: 'Informe panorama (12/11)', path: '/informes', icon: FileText, visible: isAdmin },
     { name: 'Configuración', path: '/config', icon: Settings, visible: isAdmin },
   ].filter((item) => item.visible)
 
@@ -158,6 +163,7 @@ function Layout() {
         {/* Footer User Profile & SignOut */}
         <div className="p-4 border-t border-brand-navy-light space-y-3">
           <InstallAppButton variant="dark" />
+          <NovedadesButton />
 
           <div className="flex items-start gap-3 px-2">
             <div className="h-10 w-10 rounded-full bg-brand-teal flex items-center justify-center font-display font-semibold text-white shrink-0">
@@ -310,6 +316,14 @@ export const router = createBrowserRouter([
       {
         path: 'indicadores',
         element: <DashboardIndicadoresPage />,
+      },
+      {
+        path: 'informes',
+        element: <InformesPage />,
+      },
+      {
+        path: 'informe-situacion',
+        element: <InformeSituacionPage />,
       },
     ],
   },

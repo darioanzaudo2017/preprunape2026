@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama Pre-PRUNAPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --ink:#0f172a; --ink-2:#44546a; --ink-3:#6b7a90; --line:#e3e9f2;
+  --accent:#2f6df0; --accent-2:#1f4fc0; --accent-soft:#e8efff; --warm:#f08a1c; --warm-soft:#fff1e0;
+  --teal:#0f9a8a; --teal-soft:#dff5f2; --muted:#c7d1e0; --faint:#e8edf5; --bad:#d9482f; --bad-soft:#fdebe7; --ok:#1d9a5b; --ok-soft:#e5f6ec;
+  --hero-a:#1b49b8; --hero-b:#3b7aff; --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1120; --surface:#111b30; --ink:#e8eef9; --ink-2:#aab8cf; --ink-3:#8394ae; --line:#21304c;
+    --accent:#6e9bff; --accent-2:#9dbaff; --accent-soft:#17274a; --warm:#ffa24a; --warm-soft:#33220f;
+    --teal:#35c2b0; --teal-soft:#0f2f2b; --muted:#3b4b68; --faint:#1a2740; --bad:#ff7a63; --bad-soft:#3a1d19; --ok:#47c985; --ok-soft:#14301f;
+    --hero-a:#142f73; --hero-b:#2457c9; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a1120; --surface:#111b30; --ink:#e8eef9; --ink-2:#aab8cf; --ink-3:#8394ae; --line:#21304c;
+  --accent:#6e9bff; --accent-2:#9dbaff; --accent-soft:#17274a; --warm:#ffa24a; --warm-soft:#33220f;
+  --teal:#35c2b0; --teal-soft:#0f2f2b; --muted:#3b4b68; --faint:#1a2740; --bad:#ff7a63; --bad-soft:#3a1d19; --ok:#47c985; --ok-soft:#14301f;
+  --hero-a:#142f73; --hero-b:#2457c9; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;font-size:16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{line-height:1.2;margin:0;letter-spacing:-.02em}
+p{margin:0}
+/* ---------- portada ---------- */
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;padding:44px 0 76px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-110px;width:340px;height:340px;border-radius:50%;background:rgba(255,232,205,.16)}
+.hero::before{content:"";position:absolute;right:120px;bottom:-150px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .wrap{position:relative;z-index:1}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;background:rgba(255,255,255,.14);padding:7px 14px 7px 10px;border-radius:999px}
+.brand svg{width:20px;height:20px}
+.hero h1{font-size:clamp(32px,5.6vw,52px);font-weight:800;margin:22px 0 12px;max-width:15em}
+.hero .sub{font-size:clamp(15px,2.2vw,18px);opacity:.92;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
+.btn{appearance:none;border:0;background:#fff;color:#1b49b8;font:inherit;font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;box-shadow:0 6px 18px rgba(8,25,70,.25)}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.hint{font-size:13px;opacity:.8}
+/* ---------- indicadores ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:-46px;position:relative;z-index:2}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:clamp(28px,4.2vw,36px);font-weight:800;letter-spacing:-.03em;color:var(--accent)}
+.kpi span{display:block;font-size:13.5px;color:var(--ink-2);line-height:1.35;margin-top:2px}
+.kpi.warm b{color:var(--warm)}
+/* ---------- secciones ---------- */
+.sec{margin-top:60px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sec h2{font-size:clamp(26px,3.8vw,34px);font-weight:800;margin:6px 0 10px}
+.sec h3{font-size:18px;font-weight:700;margin:30px 0 12px}
+.lead{font-size:clamp(17px,2.3vw,20px);color:var(--ink);font-weight:500;max-width:40em;margin-bottom:20px;line-height:1.45}
+.txt{color:var(--ink-2);max-width:44em;margin-top:14px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card + .card,.card + .grid,.grid + .card,.grid + .take{margin-top:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1.15}
+.tile span{display:block;font-size:14px;color:var(--ink-2);margin-top:4px}
+.tile.warm b{color:var(--warm)} .tile.bad b{color:var(--bad)} .tile.ok b{color:var(--ok)} .tile.teal b{color:var(--teal)}
+/* tarjetas con ícono */
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ins{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.ic svg{width:23px;height:23px}
+.ic.warm{background:var(--warm-soft);color:var(--warm)} .ic.bad{background:var(--bad-soft);color:var(--bad)} .ic.ok{background:var(--ok-soft);color:var(--ok)} .ic.teal{background:var(--teal-soft);color:var(--teal)}
+.ins b{display:block;font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.ins span{display:block;color:var(--ink-2);font-size:14.5px;line-height:1.4;margin-top:3px}
+/* pictogramas */
+.picto-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px}
+.big{font-size:clamp(46px,8vw,64px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.big small{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-top:8px;max-width:11em;line-height:1.3}
+.picto{display:flex;flex-wrap:wrap;gap:4px 6px;max-width:370px}
+.picto svg{width:clamp(30px,6.4vw,46px);height:clamp(30px,6.4vw,46px)}
+.p-ok{fill:var(--ok)} .p-bad{fill:var(--bad)} .p-off{fill:var(--faint)} .p-a{fill:var(--accent)} .p-w{fill:var(--warm)}
+.c-ok{color:var(--ok)} .c-bad{color:var(--bad)} .c-a{color:var(--accent)} .c-w{color:var(--warm)}
+/* gráficos */
+figure{margin:0}
+figcaption{margin-bottom:14px}
+figcaption b{display:block;font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+figcaption span{display:block;font-size:14px;color:var(--ink-3);margin-top:3px}
+.src{font-size:12px;color:var(--ink-3);margin-top:12px}
+svg{display:block;overflow:visible}
+svg text{font-family:inherit}
+.axis{stroke:var(--line);stroke-width:1.5}
+.grid-l{stroke:var(--faint);stroke-width:1}
+.ref{stroke:var(--ink-3);stroke-dasharray:4 4;stroke-width:1.2}
+.bar{fill:var(--accent)} .bar-warm{fill:var(--warm)} .bar-teal{fill:var(--teal)} .bar-bad{fill:var(--bad)} .bar-muted{fill:var(--muted)} .bar-faded{fill:var(--muted);opacity:.5}
+.track{fill:var(--faint)}
+.val{fill:var(--ink);font-size:13px;font-weight:700}
+.lbl{fill:var(--ink-2);font-size:12px}
+.lbl.strong{fill:var(--ink);font-size:13.5px;font-weight:500}
+.lbl2{fill:var(--ink-3);font-size:11px}
+.dot-a{fill:var(--accent)} .dot-m{fill:var(--muted)} .link{stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px;font-size:13.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.i-a{background:var(--accent)} .i-w{background:var(--warm)} .i-t{background:var(--teal)} .i-m{background:var(--muted)}
+.stack{display:flex;height:26px;border-radius:13px;overflow:hidden;background:var(--faint)}
+.stack i{display:block;height:100%}
+.s-ok{background:var(--ok)} .s-bad{background:var(--bad)} .s-nd{background:var(--muted)} .s-a{background:var(--accent)} .s-w{background:var(--warm)}
+.keys{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14.5px;color:var(--ink-2)}
+.keys b{color:var(--ink);font-weight:700}
+.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* filas de municipios */
+.mrow{display:grid;grid-template-columns:minmax(120px,1.1fr) 2fr 54px auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mname b{display:block;font-size:15.5px;font-weight:600}
+.mname small{display:block;color:var(--ink-3);font-size:12.5px}
+.mbar{height:14px;border-radius:7px;background:var(--faint);overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--accent);border-radius:7px}
+.mnum{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;font-size:17px}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.pill.warm{background:var(--warm-soft);color:var(--warm)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.gray{background:var(--faint);color:var(--ink-2)}
+@media (max-width:620px){ .mrow{grid-template-columns:1fr auto;gap:8px 12px} .mbar{grid-column:1/-1;order:4} .mnum{order:2} .pill{order:3;justify-self:start} }
+/* destacados y notas */
+.take{display:flex;gap:12px;align-items:flex-start;border-left:5px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 14px 14px 0;font-weight:600;font-size:16.5px;line-height:1.4;margin-top:16px}
+.take.warm{border-color:var(--warm);background:var(--warm-soft)} .take.bad{border-color:var(--bad);background:var(--bad-soft)} .take.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--faint);border-radius:14px;padding:14px 16px;color:var(--ink-2);font-size:14.5px;margin-top:14px}
+.note svg{flex:none;width:20px;height:20px;color:var(--ink-3);margin-top:1px}
+/* tarjetas de variables */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+.vc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--ok);border-radius:16px;padding:16px}
+.vc.warm{border-top-color:var(--warm)} .vc.gray{border-top-color:var(--muted)} .vc.bad{border-top-color:var(--bad)}
+.vc h4{font-size:16px;font-weight:700;margin-bottom:2px}
+.vc .cov{font-size:13px;color:var(--ink-3);margin-bottom:10px}
+.vc p{font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.4}
+/* recomendaciones */
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.rec{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.rec .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.rec b{display:block;margin-bottom:2px;font-size:15.5px}
+.rec span{color:var(--ink-2);font-size:14px;line-height:1.4}
+.notes{columns:2 320px;column-gap:28px;color:var(--ink-2);font-size:13.5px;padding-left:18px;margin:14px 0 0}
+.notes li{break-inside:avoid;margin-bottom:7px}
+.notes b{color:var(--ink)}
+footer{margin-top:64px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px}
+/* ---------- impresión (PDF) ---------- */
+@page{size:A4;margin:11mm 10mm}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+    --bg:#ffffff; --surface:#ffffff; --ink:#0f172a; --ink-2:#44546a; --ink-3:#6b7a90; --line:#e3e9f2;
+    --accent:#2f6df0; --accent-2:#1f4fc0; --accent-soft:#e8efff; --warm:#f08a1c; --warm-soft:#fff1e0;
+    --teal:#0f9a8a; --teal-soft:#dff5f2; --muted:#c7d1e0; --faint:#eef2f8; --bad:#d9482f; --bad-soft:#fdebe7; --ok:#1d9a5b; --ok-soft:#e5f6ec;
+    --hero-a:#1b49b8; --hero-b:#3b7aff; --shadow:none; color-scheme:light;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:13px}
+  .no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:24px 0 52px}
+  .hero h1{font-size:36px}
+  .kpis{margin-top:-34px}
+  .sec{margin-top:26px;break-inside:avoid}
+  .sec.long{break-inside:auto;break-before:page;margin-top:0}
+  .lead{break-inside:avoid}
+  .sec h2{font-size:23px}
+  .eyebrow,.sec h2,.sec h3,.lead{break-after:avoid}
+  .card,.tile,.kpi,.ins,.rec,.vc,.take,.note,figure,.mrow,.picto-row,.tile{break-inside:avoid}
+  .lead{font-size:15px;margin-bottom:12px}
+  .card{box-shadow:none;padding:16px}
+  .kpi{box-shadow:none}
+  .sec h3{margin-top:16px}
+  footer{margin-top:20px;padding:14px 0 0;break-inside:avoid}
+}
+@media (max-width:560px){
+  .hero{padding:34px 0 68px}
+  .card{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4.2"/><path d="M3.5 22v-2.6A6.4 6.4 0 0 1 9.9 13h4.2a6.4 6.4 0 0 1 6.4 6.4V22z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><polyline points="3.5 11.5 8 11.5 10 8 14 14 16 10 20.5 11.5"/></svg>
+      Sistema Pre-PRUNAPE
+    </div>
+    <h1>Panorama general del desarrollo infantil</h1>
+    <p class="sub">Evaluaciones en los municipios que usan el sistema · Noviembre 2026 · Datos al 12 de noviembre</p>
+    <div class="hero-actions no-print">
+      <button class="btn" id="btn-pdf" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+        Descargar PDF
+      </button>
+      <span class="hint">Se abre la impresión: elegí «Guardar como PDF».</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="kpis">
+    <div class="kpi"><b>1.329</b><span>niños y niñas registrados</span></div>
+    <div class="kpi"><b>2.021</b><span>evaluaciones realizadas</span></div>
+    <div class="kpi"><b>98%</b><span>con al menos una evaluación</span></div>
+    <div class="kpi"><b>7</b><span>municipios participando</span></div>
+    <div class="kpi"><b>1.189</b><span>evaluaciones en 2026</span></div>
+    <div class="kpi warm"><b>145</b><span>requieren derivación a PRUNAPE</span></div>
+  </div>
+
+  <!-- 01 -->
+  <section class="sec">
+    <div class="eyebrow">01 · Resumen</div>
+    <h2>Lo más importante</h2>
+    <p class="lead">Siete datos para entender el panorama, al 12 de noviembre de 2026.</p>
+    <div class="insights">
+      <div class="ins"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b>98%</b><span>de los niños y niñas registrados ya fue evaluado (1.308 de 1.329)</span></div></div>
+      <div class="ins"><div class="ic warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div><b>1.189 evaluaciones</b><span>en 2026: más del doble que en 2025 (485) y que en 2024 (343)</span></div></div>
+      <div class="ins"><div class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div><div><b>7 de cada 10</b><span>aprobó la pesquisa en su última evaluación; 3 de cada 10 no la aprobó</span></div></div>
+      <div class="ic-wrap ins"><div class="ic bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg></div><div><b>145 niños y niñas</b><span>tienen sus dos últimas evaluaciones sin aprobar y requieren derivación a PRUNAPE</span></div></div>
+      <div class="ins"><div class="ic teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><div><b>Lenguaje</b><span>es el área con más dificultades: 17,5% de las respuestas fueron «no pasa»</span></div></div>
+      <div class="ins"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><b>54% en el Formulario 4</b><span>(30 a 47 meses) no aprobó, contra 13% a 24% en los demás: la edad es lo que más pesa</span></div></div>
+      <div class="ins"><div class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div><div><b>Sin brecha</b><span>según la escolaridad del adulto ni el espacio de cuidado, una vez considerada la edad</span></div></div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec">
+    <div class="eyebrow">02 · Participación</div>
+    <h2>Participación por municipio</h2>
+    <p class="lead">Despeñaderos y Salsipuedes concentran casi dos de cada tres registros.</p>
+    <div class="card">
+      <div class="mrow"><div class="mname"><b>Despeñaderos</b><small>1.020 evaluaciones</small></div><div class="mbar"><i style="width:100%"></i></div><div class="mnum">523</div><span class="pill">100% evaluados</span></div>
+      <div class="mrow"><div class="mname"><b>Salsipuedes</b><small>485 evaluaciones</small></div><div class="mbar"><i style="width:63.7%"></i></div><div class="mnum">333</div><span class="pill">98% evaluados</span></div>
+      <div class="mrow"><div class="mname"><b>Ushuaia</b><small>241 evaluaciones</small></div><div class="mbar"><i style="width:41.3%"></i></div><div class="mnum">216</div><span class="pill">99% evaluados</span></div>
+      <div class="mrow"><div class="mname"><b>Toledo</b><small>177 evaluaciones</small></div><div class="mbar"><i style="width:31.2%"></i></div><div class="mnum">163</div><span class="pill">98% evaluados</span></div>
+      <div class="mrow"><div class="mname"><b>Cura Brochero</b><small>51 evaluaciones</small></div><div class="mbar"><i style="width:10.1%"></i></div><div class="mnum">53</div><span class="pill">96% evaluados</span></div>
+      <div class="mrow"><div class="mname"><b>Dean Funes</b><small>37 evaluaciones</small></div><div class="mbar"><i style="width:7.3%"></i></div><div class="mnum">38</div><span class="pill warm">89% evaluados</span></div>
+      <div class="mrow"><div class="mname"><b>Laguna Larga</b><small>4 evaluaciones</small></div><div class="mbar"><i style="width:1%"></i></div><div class="mnum">2</div><span class="pill">100% evaluados</span></div>
+    </div>
+    <p class="src">Niños y niñas registrados por municipio (número a la derecha de cada barra). Además hay 1 registro sin municipio cargado. Total: 1.329 niños y niñas y 2.021 evaluaciones.</p>
+    <div class="take"><span>En Despeñaderos hay casi dos evaluaciones por niño o niña; en Cura Brochero y Dean Funes, una.</span></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec">
+    <div class="eyebrow">03 · Resultados</div>
+    <h2>Resultados de la pesquisa</h2>
+    <p class="lead">En su última evaluación, 7 de cada 10 niños y niñas aprobó.</p>
+    <div class="card">
+      <div class="picto-row">
+        <div class="picto" role="img" aria-label="7 de cada 10 aprobó y 3 de cada 10 no aprobó">
+          <svg class="p-ok" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-ok" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-ok" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-ok" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-ok" viewBox="0 0 24 24"><use href="#person"/></svg>
+          <svg class="p-ok" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-ok" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-bad" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-bad" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-bad" viewBox="0 0 24 24"><use href="#person"/></svg>
+        </div>
+        <div class="big c-ok">70%<small>aprobó</small></div>
+        <div class="big c-bad">30%<small>no aprobó</small></div>
+      </div>
+      <div class="stack" style="margin-top:22px" role="img" aria-label="Aprobado 66%, no aprobado 29%, sin resultado cargado 5%">
+        <i class="s-ok" style="width:66.4%"></i><i class="s-bad" style="width:28.8%"></i><i class="s-nd" style="width:4.8%"></i>
+      </div>
+      <div class="keys">
+        <span><i class="s-ok"></i><b>Aprobado</b> 869 · 66%</span>
+        <span><i class="s-bad"></i><b>No aprobado</b> 377 · 29%</span>
+        <span><i class="s-nd"></i><b>Sin resultado cargado</b> 62 · 5%</span>
+      </div>
+      <p class="src">Última evaluación de 1.308 niños y niñas. El 70% y el 30% se calculan sobre quienes tienen resultado cargado (1.246).</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="tile warm"><b>145</b><span>niños y niñas con las dos últimas evaluaciones sin aprobar: <strong>requieren derivación a PRUNAPE</strong></span></div>
+      <div class="tile bad"><b>212</b><span>no aprobaron y tienen una sola evaluación: <strong>conviene volver a evaluarlos</strong></span></div>
+    </div>
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span>«No aprobado» significa que el niño o la niña necesita seguimiento. <b>No es un diagnóstico.</b></span>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec">
+    <div class="eyebrow">04 · Evolución</div>
+    <h2>Evolución del uso del sistema</h2>
+    <p class="lead">El uso se multiplicó en 2026: más del doble de evaluaciones que en 2025.</p>
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="tile"><b>343</b><span>evaluaciones en 2024</span></div>
+      <div class="tile"><b>485</b><span>evaluaciones en 2025</span></div>
+      <div class="tile warm"><b>1.189</b><span>evaluaciones en lo que va de 2026</span></div>
+    </div>
+    <figure class="card">
+      <figcaption><b>Desde abril se hacen entre 82 y 259 evaluaciones por mes</b><span id="sub-meses"></span></figcaption>
+      <div id="c-meses"></div>
+      <p class="src">Evaluaciones vigentes de 2026, sin registros de prueba. Noviembre, al 12/11; excluye 1 evaluación con fecha de diciembre.</p>
+    </figure>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec">
+    <div class="eyebrow">05 · Hitos</div>
+    <h2>Hitos con más dificultad</h2>
+    <p class="lead">Lo que más cuesta es el lenguaje y la autonomía cotidiana, como vestirse o dejar los pañales.</p>
+    <figure class="card">
+      <figcaption><b>Decir el nombre completo es el hito que más cuesta: 53% no lo logra</b><span>Porcentaje de respuestas «no pasa» en los 8 hitos con más casos</span></figcaption>
+      <div class="legend"><span><i class="i-a"></i>Lenguaje</span><span><i class="i-w"></i>Psicosocial</span><span><i class="i-t"></i>Motriz fino</span></div>
+      <div id="c-hitos"></div>
+      <p class="src">Respuestas de evaluaciones vigentes, sin registros de prueba, al 12/11/2026.</p>
+    </figure>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="tile"><b>17,5%</b><span>Lenguaje</span></div>
+      <div class="tile warm"><b>16,2%</b><span>Psicosocial</span></div>
+      <div class="tile teal"><b>13,4%</b><span>Motriz fino</span></div>
+      <div class="tile"><b style="color:var(--ink-3)">8,0%</b><span>Motriz grueso</span></div>
+    </div>
+    <div class="take"><span>Los tres hitos que más cuestan pertenecen al Formulario 4 (30 a 47 meses). Los porcentajes son de respuestas «no pasa» por área.</span></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sec">
+    <div class="eyebrow">06 · Perfil</div>
+    <h2>Perfil de los niños y niñas evaluados</h2>
+    <p class="lead">Casi 3 de cada 4 se evaluó con los Formularios 4 y 5, con una leve mayoría de varones.</p>
+    <figure class="card">
+      <figcaption><b>Casi 3 de cada 4 niños y niñas se evaluó con los Formularios 4 y 5</b><span id="sub-forms"></span></figcaption>
+      <div id="c-forms"></div>
+      <p class="src">1.308 niños y niñas con al menos una evaluación, sin registros de prueba, al 12/11/2026. Formulario según la edad en la última evaluación: del 1 (6 a 11 meses) al 5 (48 a 71 meses).</p>
+    </figure>
+    <div class="card" style="margin-top:14px">
+      <figcaption><b>Género</b></figcaption>
+      <div class="stack" role="img" aria-label="Varones 54%, mujeres 46%, sin dato menos de 1%">
+        <i class="s-a" style="width:53.7%"></i><i class="s-w" style="width:45.9%"></i><i class="s-nd" style="width:.4%"></i>
+      </div>
+      <div class="keys">
+        <span><i class="s-a"></i><b>Varones</b> 714 · 54%</span>
+        <span><i class="s-w"></i><b>Mujeres</b> 610 · 46%</span>
+        <span><i class="s-nd"></i><b>Sin dato</b> 5</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="sec">
+    <div class="eyebrow">07 · Adultos</div>
+    <h2>Adultos responsables</h2>
+    <p class="lead">9 de cada 10 son madres, y 7 de cada 10 completó al menos el secundario.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="picto-row">
+          <div class="picto" role="img" aria-label="9 de cada 10 adultos responsables son madres">
+            <svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg>
+            <svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-w" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-off" viewBox="0 0 24 24"><use href="#person"/></svg>
+          </div>
+          <div class="big c-w">93%<small>son madres (1.230); 5% son padres (71)</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="picto-row">
+          <div class="picto" role="img" aria-label="7 de cada 10 adultos responsables completó al menos el secundario">
+            <svg class="p-a" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-a" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-a" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-a" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-a" viewBox="0 0 24 24"><use href="#person"/></svg>
+            <svg class="p-a" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-a" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-off" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-off" viewBox="0 0 24 24"><use href="#person"/></svg><svg class="p-off" viewBox="0 0 24 24"><use href="#person"/></svg>
+          </div>
+          <div class="big c-a">70%<small>completó al menos el secundario</small></div>
+        </div>
+      </div>
+    </div>
+    <figure class="card" style="margin-top:14px">
+      <figcaption><b>Nivel educativo del adulto responsable</b><span>Porcentaje de niños y niñas, entre quienes tienen dato (1.250)</span></figcaption>
+      <div id="c-nivel"></div>
+      <p class="src">Terciaria o universitaria incluye estudios completos e incompletos. En 76 casos (6%) no se cargó el nivel educativo. El 93% de los adultos son mujeres.</p>
+    </figure>
+  </section>
+
+  <!-- 08 -->
+  <section class="sec">
+    <div class="eyebrow">08 · Espacios</div>
+    <h2>Espacios de cuidado</h2>
+    <p class="lead">La mitad de las evaluaciones se hizo en salas de 3, 4 y 5 años.</p>
+    <figure class="card">
+      <figcaption><b>La mitad de las evaluaciones se hizo en salas de 3, 4 y 5 años</b><span id="sub-esp"></span></figcaption>
+      <div id="c-esp"></div>
+      <p class="src">Evaluaciones vigentes, sin registros de prueba, al 12/11/2026.</p>
+    </figure>
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span>El campo mezcla el nivel de sala (Sala de 3, 4 o 5) con el tipo de institución (jardín, CCI). Las salas de 4 y 5 solo se cargan en Despeñaderos.</span>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="sec long">
+    <div class="eyebrow">09 · Subgrupos</div>
+    <h2>Diferencias entre subgrupos</h2>
+    <p class="lead">La edad es lo que más pesa. Una vez considerada, no hay diferencias significativas por escolaridad del adulto ni por espacio de cuidado.</p>
+
+    <h3>1 · Por formulario (franja de edad)</h3>
+    <figure class="card">
+      <figcaption><b>En el Formulario 4, más de la mitad no aprobó</b><span>Porcentaje de niños y niñas que no aprobó en su última evaluación</span></figcaption>
+      <div id="c-formno"></div>
+      <p class="src">1.241 niños y niñas con resultado en las franjas de los formularios; no se muestran 12 fuera de franja (5 menores de 6 meses y 7 de 72 meses o más).</p>
+    </figure>
+    <div class="take warm"><span>El Formulario 4 es más exigente: alcanza un solo «no pasa» para no aprobar (en los demás, dos). Por eso las comparaciones siguientes se hacen dentro de cada franja de edad.</span></div>
+
+    <h3>2 · Por espacio de cuidado</h3>
+    <figure class="card">
+      <figcaption><b>Al considerar la edad, la brecha entre espacios se reduce de 6–53% a 14–39%</b><span>Porcentaje de niños y niñas que no aprobó en su última evaluación</span></figcaption>
+      <div class="legend"><span><i class="i-m"></i>Sin ajustar</span><span><i class="i-a"></i>Ajustado por la edad (franja del formulario)</span></div>
+      <div id="c-dumb"></div>
+      <p class="src">1.239 niños y niñas con espacio de cuidado y resultado en la última evaluación; sin registros de prueba, al 12/11/2026.</p>
+    </figure>
+    <div class="take"><span>Las salas funcionan como grupos de edad: en «Sala de 5» hay niños de 5 años, que aprueban más que los de 4. Con la edad considerada, la diferencia queda en el límite de lo significativo.</span></div>
+
+    <h3>3 · Por nivel educativo del adulto</h3>
+    <figure class="card">
+      <figcaption><b>Los cuatro niveles dan resultados parecidos: entre 28% y 34%</b><span>Porcentaje de niños y niñas que no aprobó en su última evaluación</span></figcaption>
+      <div class="legend"><span><i class="i-m"></i>Sin ajustar</span><span><i class="i-a"></i>Ajustado por la edad (franja del formulario)</span></div>
+      <div id="c-dumb2"></div>
+      <p class="src">1.169 niños y niñas con nivel educativo del adulto y resultado en la última evaluación; sin registros de prueba, al 12/11/2026.</p>
+    </figure>
+    <div class="take ok"><span>Las diferencias están dentro de lo esperable por azar: el nivel educativo del adulto no se asocia con el resultado.</span></div>
+
+    <h3>4 · Otras comparaciones</h3>
+    <div class="grid g3">
+      <div class="tile"><b>33% · 27%</b><span><strong>Género:</strong> varones y mujeres que no aprobaron. Diferencia chica, en el límite de lo significativo.</span></div>
+      <div class="tile"><b style="font-size:22px;line-height:1.5">Sin brecha</b><span><strong>Municipio:</strong> las diferencias iniciales se explican por la edad de los niños y niñas evaluados.</span></div>
+      <div class="tile warm"><b>58% · 35%</b><span><strong>Prematuridad:</strong> 14 de 24 prematuros no aprobaron, contra 35% del resto. Señal para seguir: hay solo 24 casos.</span></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec long">
+    <div class="eyebrow">10 · Datos disponibles</div>
+    <h2>Variables para comparar subgrupos</h2>
+    <p class="lead">Hoy se puede comparar por edad, género, municipio, escolaridad del adulto y espacio de cuidado. El resto necesita más datos.</p>
+    <div class="vcards">
+      <div class="vc"><h4>Formulario (edad)</h4><div class="cov">Con dato: 100%</div><span class="pill">Sí · la que más pesa</span><p>13% a 54% no aprobó según la franja.</p></div>
+      <div class="vc"><h4>Género del niño o niña</h4><div class="cov">Con dato: 100%</div><span class="pill">Sí</span><p>33% varones y 27% mujeres; diferencia chica.</p></div>
+      <div class="vc"><h4>Municipio</h4><div class="cov">Con dato: 100%</div><span class="pill">Sí · considerando la edad</span><p>Las diferencias se explican por la edad.</p></div>
+      <div class="vc"><h4>Nivel educativo del adulto</h4><div class="cov">Con dato: 94%</div><span class="pill">Sí</span><p>Sin diferencias significativas (28% a 34%).</p></div>
+      <div class="vc warm"><h4>Espacio de cuidado</h4><div class="cov">Con dato: 99%</div><span class="pill warm">Sí · unificando antes la carga</span><p>En el límite, al considerar la edad.</p></div>
+      <div class="vc gray"><h4>Prematuridad</h4><div class="cov">Con dato: 68% (24 casos «sí»)</div><span class="pill gray">Todavía no</span><p>58% contra 35%: señal con pocos casos.</p></div>
+      <div class="vc gray"><h4>Peso al nacer</h4><div class="cov">Con dato: 32%</div><span class="pill gray">Todavía no</span><p>Pocos datos para comparar.</p></div>
+      <div class="vc bad"><h4>Semanas de gestación, origen de la familia, otro idioma</h4><div class="cov">Con dato: 0% a 2%</div><span class="pill bad">No</span><p>Casi sin cargar.</p></div>
+      <div class="vc bad"><h4>Encuesta socioeconómica del hogar</h4><div class="cov">6 hogares</div><span class="pill bad">No</span><p>Muy pocos casos.</p></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec">
+    <div class="eyebrow">11 · Próximos pasos</div>
+    <h2>Recomendaciones para la carga de datos</h2>
+    <p class="lead">Siete ajustes mejorarían la calidad de los números en todos los municipios.</p>
+    <div class="cards2">
+      <div class="rec"><div class="n">1</div><div><b>Cargar el resultado de cada evaluación</b><span>102 evaluaciones (5%) no tienen resultado; en 62 niños y niñas es la última.</span></div></div>
+      <div class="rec"><div class="n">2</div><div><b>Evaluar a quienes aún no tienen ninguna evaluación</b><span>Son 21 niños y niñas registrados.</span></div></div>
+      <div class="rec"><div class="n">3</div><div><b>Revisar posibles duplicados</b><span>28 casos con más de una evaluación del mismo niño o niña en la misma fecha.</span></div></div>
+      <div class="rec"><div class="n">4</div><div><b>Controlar las fechas</b><span>4 evaluaciones con fecha anterior al nacimiento y 2 con fecha futura.</span></div></div>
+      <div class="rec"><div class="n">5</div><div><b>Completar los datos que faltan</b><span>5 niños y niñas sin género, 1 sin municipio y 16 evaluaciones sin espacio de cuidado.</span></div></div>
+      <div class="rec"><div class="n">6</div><div><b>Unificar el espacio de cuidado</b><span>Cargar por separado el nivel de sala (Sala de 3, 4 o 5) y el tipo de institución.</span></div></div>
+      <div class="rec"><div class="n">7</div><div><b>Cargar prematuridad y peso al nacer</b><span>Hoy hay datos para el 68% y el 32%; completarlos permitiría nuevas comparaciones.</span></div></div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec">
+    <div class="eyebrow">12 · Metodología</div>
+    <h2>Notas metodológicas</h2>
+    <ul class="notes">
+      <li><b>Fecha de corte:</b> 12 de noviembre de 2026.</li>
+      <li><b>Qué se cuenta:</b> niños y niñas activos; no se incluyen registros anulados ni los de prueba del sistema.</li>
+      <li><b>Última evaluación:</b> la de fecha más reciente de cada niño o niña; las anuladas no cuentan.</li>
+      <li><b>Requieren derivación a PRUNAPE:</b> las dos últimas evaluaciones están sin aprobar.</li>
+      <li><b>Hitos:</b> porcentaje de respuestas «no pasa» sobre las veces que se preguntó cada hito, que depende de la edad.</li>
+      <li><b>Edades:</b> a la fecha de la última evaluación, en las franjas de los formularios.</li>
+      <li><b>Pesquisa:</b> el resultado orienta el seguimiento; no es un diagnóstico.</li>
+      <li><b>Criterio de aprobación:</b> cada formulario tiene el suyo; en el Formulario 4 alcanza un solo «no pasa» para no aprobar y en los demás se necesitan dos.</li>
+      <li><b>Comparación entre subgrupos:</b> cada grupo se compara con lo esperable según su formulario (franja de edad); una diferencia es significativa si supera lo que se espera por azar (confianza del 95%). Con tramos de edad de 6 meses en lugar de las franjas, la diferencia entre espacios de cuidado desaparece.</li>
+      <li><b>Panel del sistema:</b> el panel de administración puede mostrar unos pocos casos más, porque incluye registros de prueba.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Fuente: Sistema Pre-PRUNAPE · Datos al 12 de noviembre de 2026 · Cifras agregadas, sin datos personales de niños, niñas ni adultos.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var fmt = function(n){ return Number(n).toLocaleString('es-AR'); };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+
+  /* ---------- barras verticales ---------- */
+  function barsV(W, rows, o){
+    o = o || {};
+    var H = o.H || 290, left = 4, right = W - 4, top = 30, base = H - (o.twoLine ? 52 : 38);
+    var peak = o.max || Math.max.apply(null, rows.map(function(r){ return r.v; }));
+    var band = (right - left) / rows.length, bw = Math.min(band * 0.66, 64);
+    var y = function(v){ return base - (v / peak) * (base - top); };
+    var vf = o.fmtVal || fmt;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="' + esc(o.aria || '') + '">';
+    if (o.ref) s += '<line class="ref" x1="' + left + '" x2="' + right + '" y1="' + y(o.ref) + '" y2="' + y(o.ref) + '"/>';
+    s += '<line class="axis" x1="' + left + '" x2="' + right + '" y1="' + base + '" y2="' + base + '"/>';
+    rows.forEach(function(r, i){
+      var x = left + i * band + (band - bw) / 2, cx = x + bw / 2;
+      s += '<rect class="' + (r.cls || 'bar') + '" x="' + x + '" y="' + y(r.v) + '" width="' + bw + '" height="' + Math.max(0, base - y(r.v)) + '" rx="5"><title>' + esc(r.tip || (r.label + ': ' + vf(r.v))) + '</title></rect>';
+      s += '<text class="val" x="' + cx + '" y="' + (y(r.v) - 7) + '" text-anchor="middle">' + vf(r.v) + '</text>';
+      s += '<text class="lbl" x="' + cx + '" y="' + (base + 17) + '" text-anchor="middle">' + esc(r.label) + '</text>';
+      if (r.sub) s += '<text class="lbl2" x="' + cx + '" y="' + (base + 31) + '" text-anchor="middle">' + esc(r.sub) + '</text>';
+    });
+    return s + '</svg>';
+  }
+
+  /* ---------- barras horizontales (etiqueta arriba) ---------- */
+  function barsH(W, rows, o){
+    o = o || {};
+    var rowH = o.rowH || 48, valW = o.valW || 120, barMax = W - valW;
+    var maxV = o.max || Math.max.apply(null, rows.map(function(r){ return r.v; }));
+    var H = rows.length * rowH + 2;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="' + esc(o.aria || '') + '">';
+    rows.forEach(function(r, i){
+      var y = i * rowH, w = Math.max(3, r.v / maxV * barMax);
+      s += '<text class="lbl strong" x="0" y="' + (y + 14) + '">' + esc(r.label) + '</text>';
+      if (r.tag) s += '<text class="lbl2" x="' + W + '" y="' + (y + 14) + '" text-anchor="end">' + esc(r.tag) + '</text>';
+      s += '<rect class="track" x="0" y="' + (y + 22) + '" width="' + barMax + '" height="15" rx="7.5"/>';
+      s += '<rect class="' + (r.cls || 'bar') + '" x="0" y="' + (y + 22) + '" width="' + w + '" height="15" rx="7.5"><title>' + esc(r.tip || r.label) + '</title></rect>';
+      s += '<text class="val" x="' + (barMax + 10) + '" y="' + (y + 34) + '">' + (o.fmtVal ? o.fmtVal(r) : fmt(r.v)) + '</text>';
+    });
+    return s + '</svg>';
+  }
+
+  /* ---------- sin ajustar vs ajustado ---------- */
+  function dumbbell(W, rows, overall){
+    var rowH = 52, top = 36, left = 8, right = W - 8, scale = (right - left) / 60;
+    var H = top + rows.length * rowH + 4;
+    var x = function(v){ return left + v * scale; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="Porcentaje que no aprobó, sin ajustar y ajustado por la edad">';
+    [0, 20, 40, 60].forEach(function(t){
+      s += '<line class="grid-l" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + (top - 8) + '" y2="' + (H - 4) + '"/>';
+      s += '<text class="lbl2" x="' + x(t) + '" y="12" text-anchor="' + (t === 0 ? 'start' : (t === 60 ? 'end' : 'middle')) + '">' + t + '%</text>';
+    });
+    s += '<line class="ref" x1="' + x(overall) + '" x2="' + x(overall) + '" y1="' + (top - 8) + '" y2="' + (H - 4) + '"/>';
+    s += '<text class="lbl2" x="' + x(overall) + '" y="26" text-anchor="middle">Promedio ' + Math.round(overall) + '%</text>';
+    rows.forEach(function(r, i){
+      var y = top + i * rowH;
+      s += '<text class="lbl strong" x="0" y="' + (y + 13) + '">' + esc(r.label) + '</text>';
+      s += '<text class="val" x="' + W + '" y="' + (y + 13) + '" text-anchor="end">' + Math.round(r.crude) + '% → ' + Math.round(r.adj) + '%</text>';
+      s += '<line class="link" x1="' + x(r.crude) + '" x2="' + x(r.adj) + '" y1="' + (y + 32) + '" y2="' + (y + 32) + '"/>';
+      s += '<circle class="dot-m" cx="' + x(r.crude) + '" cy="' + (y + 32) + '" r="7.5"><title>' + esc(r.label + ', sin ajustar: ' + r.crude.toFixed(1) + '%') + '</title></circle>';
+      s += '<circle class="dot-a" cx="' + x(r.adj) + '" cy="' + (y + 32) + '" r="7.5"><title>' + esc(r.label + ', ajustado por la edad: ' + r.adj.toFixed(1) + '%') + '</title></circle>';
+    });
+    return s + '</svg>';
+  }
+
+  /* ---------- datos ---------- */
+  var meses = [
+    {label:'Ene', v:1}, {label:'Feb', v:2}, {label:'Mar', v:19},
+    {label:'Abr', v:168, core:1}, {label:'May', v:124, core:1}, {label:'Jun', v:259, core:1}, {label:'Jul', v:230, core:1},
+    {label:'Ago', v:82, core:1}, {label:'Sep', v:119, core:1}, {label:'Oct', v:169, core:1}, {label:'Nov', sub:'al 12/11', v:15, partial:1}
+  ];
+  var core = meses.filter(function(r){ return r.core; });
+  var avg = Math.round(core.reduce(function(s, r){ return s + r.v; }, 0) / core.length);
+  document.getElementById('sub-meses').textContent = 'Línea punteada: promedio de abril a octubre (' + avg + ' por mes)';
+
+  var areaCls = {'Lenguaje':'bar', 'Psicosocial':'bar-warm', 'Motriz fino':'bar-teal'};
+  var hitos = [
+    {label:'Dice su nombre completo', area:'Lenguaje', f:398, t:752},
+    {label:'Se pone una prenda de ropa sin ayuda', area:'Psicosocial', f:326, t:777},
+    {label:'Deja los pañales y avisa para hacer pis', area:'Psicosocial', f:219, t:793},
+    {label:'Dice oraciones largas', area:'Lenguaje', f:188, t:769},
+    {label:'Dibuja una persona (parte B)', area:'Motriz fino', f:150, t:664},
+    {label:'Dice oraciones de dos palabras', area:'Lenguaje', f:198, t:1022},
+    {label:'Se saca una prenda de ropa sin ayuda', area:'Psicosocial', f:143, t:790},
+    {label:'Señala colores', area:'Lenguaje', f:182, t:1447}
+  ].map(function(h){ return {label:h.label, tag:h.area, cls:areaCls[h.area], v:h.f / h.t * 100, f:h.f, t:h.t, tip:h.label + ': ' + h.f + ' de ' + h.t + ' respuestas «no pasa»'}; })
+   .sort(function(a, b){ return b.v - a.v; });
+
+  var forms = [
+    {label:'Menor de', sub:'6 meses', v:5, cls:'bar-muted'},
+    {label:'Form. 1', sub:'6 a 11 m', v:59, cls:'bar-muted'},
+    {label:'Form. 2', sub:'12 a 17 m', v:68, cls:'bar-muted'},
+    {label:'Form. 3', sub:'18 a 29 m', v:220, cls:'bar-muted'},
+    {label:'Form. 4', sub:'30 a 47 m', v:449},
+    {label:'Form. 5', sub:'48 a 71 m', v:500},
+    {label:'72 meses', sub:'o más', v:7, cls:'bar-muted'}
+  ];
+  var fTot = forms.reduce(function(s, r){ return s + r.v; }, 0);
+  document.getElementById('sub-forms').textContent = Math.round((449 + 500) / fTot * 100) + '% (' + (449 + 500) + ' de ' + fmt(fTot) + ') tiene entre 30 y 71 meses';
+
+  var formNo = [
+    {label:'Form. 1', sub:'6 a 11 m', f:12, t:59},
+    {label:'Form. 2', sub:'12 a 17 m', f:14, t:68},
+    {label:'Form. 3', sub:'18 a 29 m', f:51, t:217},
+    {label:'Form. 4', sub:'30 a 47 m', f:240, t:444, cls:'bar-bad'},
+    {label:'Form. 5', sub:'48 a 71 m', f:60, t:453}
+  ].map(function(r){ return {label:r.label, sub:r.sub, v:r.f / r.t * 100, cls:r.cls || 'bar-muted', tip:r.label + ' (' + r.sub + '): ' + r.f + ' de ' + r.t + ' no aprobaron'}; });
+
+  var nivel = [
+    {label:'Primaria (completa o incompleta)', v:7.0},
+    {label:'Secundaria incompleta', v:22.8},
+    {label:'Secundaria completa', v:42.2, cls:'bar'},
+    {label:'Terciaria o universitaria', v:28.0}
+  ].map(function(r){ r.cls = r.cls || 'bar-muted'; r.tip = r.label + ': ' + r.v.toFixed(0) + '%'; return r; });
+
+  var esp = [
+    {label:'Sala de 3', v:409, sala:1}, {label:'Jardín maternal privado', v:354}, {label:'Sala cuna', v:337},
+    {label:'Sala de 4', v:311, sala:1}, {label:'Sala de 5', v:278, sala:1}, {label:'Jardín municipal', v:84},
+    {label:'Jardín provincial', v:79}, {label:'CCI', v:77}, {label:'Jardín público', v:74}, {label:'Sin dato', v:18, nd:1}
+  ];
+  var eTot = esp.reduce(function(s, r){ return s + r.v; }, 0);
+  document.getElementById('sub-esp').textContent = 'Evaluaciones por espacio de cuidado (' + fmt(eTot) + ' en total)';
+  esp.forEach(function(r){ r.cls = r.sala ? 'bar' : (r.nd ? 'bar-faded' : 'bar-muted'); r.tip = r.label + ': ' + r.v + ' evaluaciones'; });
+
+  var dRaw = [
+    {label:'CCI', n:72, obs:13, exp:17.0}, {label:'Jardín maternal privado', n:275, obs:106, exp:99.1},
+    {label:'Jardín municipal', n:65, obs:12, exp:18.2}, {label:'Jardín provincial', n:79, obs:14, exp:12.5},
+    {label:'Jardín público', n:74, obs:31, exp:24.2}, {label:'Sala cuna', n:197, obs:80, exp:80.0},
+    {label:'Sala de 3', n:158, obs:84, exp:81.1}, {label:'Sala de 4', n:127, obs:23, exp:17.6}, {label:'Sala de 5', n:192, obs:12, exp:25.4}
+  ];
+  var dN = dRaw.reduce(function(s, r){ return s + r.n; }, 0), dO = dRaw.reduce(function(s, r){ return s + r.obs; }, 0);
+  var overall = dO / dN * 100;
+  var dumbRows = dRaw.map(function(r){ return {label:r.label, crude:r.obs / r.n * 100, adj:overall * r.obs / r.exp}; })
+                     .sort(function(a, b){ return b.crude - a.crude; });
+  var dumb2 = [
+    {label:'Primaria', crude:34.9, adj:31.6}, {label:'Secundaria incompleta', crude:30.7, adj:33.7},
+    {label:'Secundaria completa', crude:32.0, adj:31.0}, {label:'Terciaria o universitaria', crude:28.0, adj:27.6}
+  ];
+
+  /* ---------- dibujo (responsivo) ---------- */
+  function draw(){
+    var w = function(id){ var el = document.getElementById(id); return Math.max(280, Math.floor(el.clientWidth)); };
+    document.getElementById('c-meses').innerHTML = barsV(w('c-meses'), meses.map(function(r){
+      return {label:r.label, sub:r.sub, v:r.v, cls:r.core ? 'bar' : (r.partial ? 'bar-faded' : 'bar-muted'), tip:r.label + ' 2026: ' + r.v + ' evaluaciones'};
+    }), {aria:'Evaluaciones por mes en 2026', ref:avg, twoLine:true, H:300});
+    document.getElementById('c-hitos').innerHTML = barsH(w('c-hitos'), hitos, {
+      max:60, valW:124, aria:'Porcentaje de respuestas no pasa por hito',
+      fmtVal:function(r){ return Math.round(r.v) + '% <tspan class="lbl2">(' + r.f + ' de ' + fmt(r.t) + ')</tspan>'; }
+    });
+    document.getElementById('c-forms').innerHTML = barsV(w('c-forms'), forms.map(function(r){
+      return {label:r.label, sub:r.sub, v:r.v, cls:r.cls, tip:r.label + ' (' + r.sub + '): ' + r.v + ' niños y niñas'};
+    }), {aria:'Niños y niñas por formulario en su última evaluación', twoLine:true, H:290});
+    document.getElementById('c-formno').innerHTML = barsV(w('c-formno'), formNo, {
+      aria:'Porcentaje que no aprobó por formulario', twoLine:true, H:290, max:60,
+      fmtVal:function(v){ return Math.round(v) + '%'; }
+    });
+    document.getElementById('c-nivel').innerHTML = barsH(w('c-nivel'), nivel, {
+      max:50, valW:70, rowH:50, aria:'Nivel educativo del adulto responsable',
+      fmtVal:function(r){ return Math.round(r.v) + '%'; }
+    });
+    document.getElementById('c-esp').innerHTML = barsH(w('c-esp'), esp, {
+      valW:104, aria:'Evaluaciones por espacio de cuidado',
+      fmtVal:function(r){ return fmt(r.v) + ' <tspan class="lbl2">(' + Math.round(r.v / eTot * 100) + '%)</tspan>'; }
+    });
+    document.getElementById('c-dumb').innerHTML = dumbbell(w('c-dumb'), dumbRows, overall);
+    document.getElementById('c-dumb2').innerHTML = dumbbell(w('c-dumb2'), dumb2, 30.3);
+  }
+
+  var lastW = 0;
+  function onResize(){ var cw = document.getElementById('c-meses').clientWidth; if (cw !== lastW){ lastW = cw; draw(); } }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('beforeprint', draw);
+  window.addEventListener('afterprint', draw);
+  draw(); lastW = document.getElementById('c-meses').clientWidth;
+
+  document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

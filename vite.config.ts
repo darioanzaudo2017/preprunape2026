@@ -32,8 +32,9 @@ export default defineConfig({
         // Solo se guarda en caché la "carcasa" de la app (JS, CSS, íconos).
         // Los datos de Supabase y las Edge Functions NO se cachean: siempre van a la red.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globIgnores: ['informes/**'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/functions\//, /^\/rest\//, /^\/auth\//],
+        navigateFallbackDenylist: [/^\/informes\//, /^\/functions\//, /^\/rest\//, /^\/auth\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
